@@ -1,25 +1,16 @@
-import Logout from "@/components/auth/Logout";
-import { Button } from "@/components/ui/button";
-import { authService } from "@/services/authService";
-import { useAuthStore } from "@/stores/useAuthStore";
-import { useState } from "react";
+import ChatWindowLayout from "@/components/chat/ChatWindowLayout";
+import { AppSidebar } from "@/components/siderbar/app-sidebar";
+import { SidebarProvider } from "@/components/ui/sidebar";
 
 const ChatPage = () => {
-  const user = useAuthStore((s) => s.user);
-  const [info, setInfo] = useState([]);
-
-  const handleGetInfo = async () => {
-    const res = await authService.fetchMe();
-    setInfo(res.email);
-  };
   return (
-    <>
-      <div>ChatPage</div>
-      {user?.username}
-      <Button onClick={handleGetInfo}>Get UserInfo</Button>
-      {info && <div>{info}</div>}
-      <Logout />
-    </>
+    <SidebarProvider>
+      <AppSidebar>
+        <div className="flex h-screen w-full p-2">
+          <ChatWindowLayout />
+        </div>
+      </AppSidebar>
+    </SidebarProvider>
   );
 };
 

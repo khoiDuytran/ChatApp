@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { toast } from "sonner";
 import { authService } from "@/services/authService";
 import type { AuthState } from "@/types/store";
+import { useChatStore } from "./useChatStore";
 
 export const useAuthStore = create<AuthState>((set, get) => ({
   accessToken: null,
@@ -41,6 +42,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       get().setAccessToken(accessToken);
 
       await get().fetchMe();
+      useChatStore.getState().fetchConversations();
 
       toast.success("Welcom back!");
     } catch (error) {

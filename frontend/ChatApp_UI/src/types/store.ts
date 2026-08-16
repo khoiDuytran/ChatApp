@@ -1,28 +1,68 @@
+import type { Conversation, Message } from "./chat";
 import type { User } from "./user";
 
 export interface AuthState {
-    accessToken: string | null;
-    user: User | null;
-    loading: boolean;
+  accessToken: string | null;
+  user: User | null;
+  loading: boolean;
 
-    clearState: () => void;
-    setAccessToken: (accessToken: string) => void;
-    signUp: (
-        username: string,
-        email: string,
-        password: string,
-        firstname: string,
-        lastname: string
-    ) => Promise<void>;
+  clearState: () => void;
+  setAccessToken: (accessToken: string) => void;
+  signUp: (
+    username: string,
+    email: string,
+    password: string,
+    firstname: string,
+    lastname: string,
+  ) => Promise<void>;
 
-    signIn: (
-        username: string,
-        password: string
-    ) => Promise<void>;
+  signIn: (username: string, password: string) => Promise<void>;
 
-    signOut: () => Promise<void>;
+  signOut: () => Promise<void>;
 
-    fetchMe: () => Promise<void>;
+  fetchMe: () => Promise<void>;
 
-    refresh: () => Promise<void>;
+  refresh: () => Promise<void>;
+}
+
+export interface ThemeState {
+  isDark: boolean;
+  toggleTheme: () => void;
+  setTheme: (dark: boolean) => void;
+}
+
+export interface ChatState {
+  conversations: Conversation[];
+  messages: Record<
+    string,
+    { items: Message[]; hasMore: boolean; nextCursor?: string | null }
+  >;
+  activeConversationId: string | null;
+  convoLoading: boolean;
+  messageLoading: boolean;
+  loading: boolean;
+  reset: () => void;
+
+  setActiveConversation: (id: string | null) => void;
+  fetchConversations: () => Promise<void>;
+  fetchMessages: (conversationId?: string) => Promise<void>;
+  sendDirectMessage: (
+    recipientId: string,
+    content: string,
+    imgUrl?: string,
+  ) => Promise<void>;
+  sendGroupMessage: (
+    conversationId: string,
+    content: string,
+    imgUrl?: string,
+  ) => Promise<void>;
+  addMessage: (message: Message) => Promise<void>;
+  updateConversation: (conversation: unknown) => void;
+  markAsSeen: () => Promise<void>;
+  addConvo: (convo: Conversation) => void;
+  createConversation: (
+    type: "group" | "direct",
+    name: string,
+    memberIds: string[],
+  ) => Promise<void>;
 }
