@@ -4,8 +4,18 @@ import SignInPage from "./pages/SignInPage";
 import SignUpPage from "./pages/SignUpPage";
 import ChatPage from "./pages/ChatPage";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
+import { useThemeStore } from "./stores/useThemeStore";
+import { useEffect } from "react";
+import { useAuthStore } from "./stores/useAuthStore";
 
 function App() {
+  const { isDark, setTheme } = useThemeStore();
+  const { accessToken } = useAuthStore();
+
+  useEffect(() => {
+    setTheme(isDark);
+  }, [isDark]);
+
   return (
     <>
       <Toaster richColors />

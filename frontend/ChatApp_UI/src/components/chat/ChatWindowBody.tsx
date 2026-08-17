@@ -97,7 +97,7 @@ const ChatWindowBody = () => {
   if (!messages?.length) {
     return (
       <div className="flex h-full items-center justify-center text-muted-foreground ">
-        Chưa có tin nhắn nào trong cuộc trò chuyện này.
+        Let's chat with each other.
       </div>
     );
   }

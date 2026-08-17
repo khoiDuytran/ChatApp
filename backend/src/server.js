@@ -22,11 +22,11 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
 
-//swagger-ui
-const swaggerDocument = JSON.parse(
-  fs.readFileSync("./src/swagger.json", "utf-8"),
-);
-app.use("/api-docs", swaggerUI.serve, swaggerUI.setup(swaggerDocument));
+// //swagger-ui
+// const swaggerDocument = JSON.parse(
+//   fs.readFileSync("./src/swagger.json", "utf-8"),
+// );
+// app.use("/api-docs", swaggerUI.serve, swaggerUI.setup(swaggerDocument));
 
 // public routes
 app.use("/api/auth", authRoute);

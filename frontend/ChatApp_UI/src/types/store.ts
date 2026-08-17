@@ -40,7 +40,6 @@ export interface ChatState {
   activeConversationId: string | null;
   convoLoading: boolean;
   messageLoading: boolean;
-  loading: boolean;
   reset: () => void;
 
   setActiveConversation: (id: string | null) => void;

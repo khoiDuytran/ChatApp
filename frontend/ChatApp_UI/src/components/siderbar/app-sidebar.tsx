@@ -14,12 +14,16 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { Moon, Sun } from "lucide-react";
-import { Switch } from "@base-ui/react";
 import CreateNewChat from "../chat/CreateNewChat";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { useChatStore } from "@/stores/useChatStore";
 import DirectMessageList from "../chat/DirectMessageList";
 import GroupChatList from "../chat/GroupChatList";
+import { useThemeStore } from "@/stores/useThemeStore";
+import ConversationSkeleton from "../chat/ConversationSkeleton";
+import NewGroupChatModal from "../chat/NewGroupChatModal";
+import AddFriendModal from "../chat/AddFriendModal";
+import { Switch } from "../ui/switch";
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const { isDark, toggleTheme } = useThemeStore();
@@ -55,7 +59,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         </SidebarMenu>
       </SidebarHeader>
 
-      <SidebarContent>
+      <SidebarContent className="beautiful-scrollbar">
         <SidebarGroup>
           <SidebarGroupContent>
             <CreateNewChat />

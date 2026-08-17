@@ -72,15 +72,15 @@ export const createConversation = async (req, res) => {
   }
 };
 
-export const getConversation = async (req, res) => {
+export const getConversations = async (req, res) => {
   try {
     const userId = req.user._id;
-    const coversations = await Conversation.find({
+    const conversations = await Conversation.find({
       "participants.userId": userId,
     })
       .sort({ lastMessageAt: -1, updatedAt: -1 })
       .populate({
-        path: "paticipants.userId",
+        path: "participants.userId",
         select: "displayName avatarUrl",
       })
       .populate({
@@ -92,11 +92,11 @@ export const getConversation = async (req, res) => {
         select: "displayName avatarUrl",
       });
 
-    const formatted = updateConversationAfterCreateMessage.map((convo) => {
+    const formatted = conversations.map((convo) => {
       const participants = (convo.participants || []).map((p) => ({
         _id: p.userId?._id,
         displayName: p.userId?.displayName,
-        avatarUrl: p.userId?.avatarUrl,
+        avatarUrl: p.userId?.avatarUrl ?? null,
         joinedAt: p.joinedAt,
       }));
 
@@ -106,9 +106,11 @@ export const getConversation = async (req, res) => {
         participants,
       };
     });
+
+    return res.status(200).json({ conversations: formatted });
   } catch (error) {
-    console.error("Error in get Conversation controller", error);
-    return res.status(500).json({ message: "Error Server" });
+    console.error("Error in get conversations controller", error);
+    return res.status(500).json({ message: "Server Error" });
   }
 };
 
@@ -123,8 +125,8 @@ export const getMessages = async (req, res) => {
       query.createdAt = { $lt: new Date(cursor) };
     }
 
-    let messages = (await Message.find(query))
-      .toSorted({ createdAt: -1 })
+    let messages = await Message.find(query)
+      .sort({ createdAt: -1 })
       .limit(Number(limit) + 1);
 
     let nextCursor = null;

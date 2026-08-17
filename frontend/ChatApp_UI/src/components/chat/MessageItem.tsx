@@ -25,7 +25,7 @@ const MessageItem = ({
     index === 0 ||
     new Date(message.createdAt).getTime() -
       new Date(prev?.createdAt || 0).getTime() >
-      300000; // 5 phút
+      300000; // 5min
 
   const isGroupBreak = isShowTime || message.senderId !== prev?.senderId;
 
@@ -54,7 +54,7 @@ const MessageItem = ({
             {isGroupBreak && (
               <UserAvatar
                 type="chat"
-                name={participant?.displayName ?? "Moji"}
+                name={participant?.displayName ?? "User"}
                 avatarUrl={participant?.avatarUrl ?? undefined}
               />
             )}
