@@ -54,7 +54,7 @@ export const checkFriendship = async (req, res, next) => {
 
 export const checkGroupMembership = async (req, res, next) => {
   try {
-    const { conversationId } = re.body;
+    const { conversationId } = req.body;
     const userId = req.user._id;
 
     const conversation = await Conversation.findById(conversationId);
