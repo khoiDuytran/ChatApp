@@ -1,5 +1,5 @@
 import api from "@/lib/axios";
-import type { ConversationResponse, Message } from "@/types/chat";
+import type { Conversation, ConversationResponse, Message } from "@/types/chat";
 
 interface FetchMessageProps {
   messages: Message[];
@@ -49,5 +49,10 @@ export const chatService = {
     });
 
     return res.data.message;
+  },
+
+  async markAsSeen(conversatioId: string) {
+    const res = await api.patch(`/conversation/${conversatioId}/seen`);
+    return res.data;
   },
 };

@@ -57,7 +57,7 @@ const ChatWindowBody = () => {
     try {
       await fetchMessages(activeConversationId);
     } catch (error) {
-      console.error("Lỗi xảy ra khi fetch thêm tin", error);
+      console.error("Error in fetching more messages", error);
     }
   };
 

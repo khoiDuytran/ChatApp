@@ -14,6 +14,9 @@ export const useAuthStore = create<AuthState>()(
 
       clearState: () => {
         set({ accessToken: null, user: null, loading: false });
+        useChatStore.getState().reset();
+        localStorage.clear();
+        sessionStorage.clear();
       },
 
       setAccessToken: (accessToken) => {
@@ -46,6 +49,7 @@ export const useAuthStore = create<AuthState>()(
 
       signIn: async (username, password) => {
         try {
+          get().clearState();
           set({ loading: true });
 
           //call api
