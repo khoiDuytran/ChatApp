@@ -116,7 +116,7 @@ const ChatWindowBody = () => {
           next={fetchMoreMessages}
           hasMore={hasMore}
           scrollableTarget="scrollableDiv"
-          loader={<p>Đang tải...</p>}
+          loader={<p>Loading...</p>}
           inverse={true}
           style={{
             display: "flex",
