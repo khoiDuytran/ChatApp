@@ -6,7 +6,6 @@ export interface AuthState {
   accessToken: string | null;
   user: User | null;
   loading: boolean;
-
   clearState: () => void;
   setAccessToken: (accessToken: string) => void;
   signUp: (
@@ -16,13 +15,9 @@ export interface AuthState {
     firstname: string,
     lastname: string,
   ) => Promise<void>;
-
   signIn: (username: string, password: string) => Promise<void>;
-
   signOut: () => Promise<void>;
-
   fetchMe: () => Promise<void>;
-
   refresh: () => Promise<void>;
 }
 
@@ -41,34 +36,25 @@ export interface ChatState {
   activeConversationId: string | null;
   convoLoading: boolean;
   messageLoading: boolean;
+  loading: boolean;
   reset: () => void;
-
   setActiveConversation: (id: string | null) => void;
-
   fetchConversations: () => Promise<void>;
-
   fetchMessages: (conversationId?: string) => Promise<void>;
-
   sendDirectMessage: (
     recipientId: string,
     content: string,
     imgUrl?: string,
   ) => Promise<void>;
-
   sendGroupMessage: (
     conversationId: string,
     content: string,
     imgUrl?: string,
   ) => Promise<void>;
-
   addMessage: (message: Message) => Promise<void>;
-
   updateConversation: (conversation: unknown) => void;
-
   markAsSeen: () => Promise<void>;
-
   addConvo: (convo: Conversation) => void;
-
   createConversation: (
     type: "group" | "direct",
     name: string,
@@ -84,7 +70,7 @@ export interface SocketState {
 }
 
 export interface FriendState {
-  // friends: Friend[];
+  friends: Friend[];
   loading: boolean;
   receivedList: FriendRequest[];
   sentList: FriendRequest[];
@@ -93,4 +79,5 @@ export interface FriendState {
   getAllFriendRequests: () => Promise<void>;
   acceptRequest: (requestId: string) => Promise<void>;
   declineRequest: (requestId: string) => Promise<void>;
+  getFriends: () => Promise<void>;
 }

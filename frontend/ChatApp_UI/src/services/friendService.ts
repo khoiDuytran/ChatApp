@@ -39,4 +39,13 @@ export const friendService = {
       console.error("Error in posting declineRequest", error);
     }
   },
+
+  async getFriendList() {
+    try {
+      const res = await api.get("/friend");
+      return res.data.friends;
+    } catch (error) {
+      console.error("Error in getFriendList service", error);
+    }
+  },
 };
