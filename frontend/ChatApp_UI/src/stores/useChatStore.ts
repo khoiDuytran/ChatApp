@@ -224,10 +224,7 @@ export const useChatStore = create<ChatState>()(
             .getState()
             .socket?.emit("join-conversation", conversation._id);
         } catch (error) {
-          console.error(
-            "Lỗi xảy ra khi gọi createConversation trong store",
-            error,
-          );
+          console.error("Error when creating Conversation in store", error);
         } finally {
           set({ loading: false });
         }

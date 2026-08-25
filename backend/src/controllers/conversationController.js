@@ -65,7 +65,27 @@ export const createConversation = async (req, res) => {
       { path: "lastMessage.senderId", select: "displayName avatarUrl" },
     ]);
 
-    return res.status(201).json({ conversation });
+    const participants = (conversation.participants || []).map((p) => ({
+      _id: p.userId?._id,
+      displayName: p.userId?.displayName,
+      avatarUrl: p.userId?.avatarUrl ?? null,
+      joinedAt: p.joinedAt,
+    }));
+
+    const formatted = { ...conversation.toObject(), participants };
+
+    if (type === "group") {
+      memberIds.forEach((userId) => {
+        io.to(userId).emit("new-group", formatted);
+      });
+    }
+
+    if (type === "direct") {
+      io.to(userId).emit("new-group", formatted);
+      io.to(memberIds[0]).emit("new-group", formatted);
+    }
+
+    return res.status(201).json({ conversation: formatted });
   } catch (error) {
     console.error("error in creating conversation", error);
     return res.status(500).json({ message: "Error Server" });
@@ -168,12 +188,10 @@ export const markAsSeen = async (req, res) => {
     const conversation = await Conversation.findById(conversationId);
 
     if (!conversation) {
-      return res
-        .status(404)
-        .json({
-          message: "Can not find conversation with Id: ",
-          conversationId,
-        });
+      return res.status(404).json({
+        message: "Can not find conversation with Id: ",
+        conversationId,
+      });
     }
 
     const last = conversation.lastMessage;
