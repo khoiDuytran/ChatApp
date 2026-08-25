@@ -8,6 +8,7 @@ export interface AuthState {
   loading: boolean;
   clearState: () => void;
   setAccessToken: (accessToken: string) => void;
+  setUser: (user: User) => void;
   signUp: (
     username: string,
     email: string,
@@ -31,13 +32,18 @@ export interface ChatState {
   conversations: Conversation[];
   messages: Record<
     string,
-    { items: Message[]; hasMore: boolean; nextCursor?: string | null }
+    {
+      items: Message[];
+      hasMore: boolean; // infinite-scroll
+      nextCursor?: string | null; // phân trang
+    }
   >;
   activeConversationId: string | null;
   convoLoading: boolean;
   messageLoading: boolean;
   loading: boolean;
   reset: () => void;
+
   setActiveConversation: (id: string | null) => void;
   fetchConversations: () => Promise<void>;
   fetchMessages: (conversationId?: string) => Promise<void>;
@@ -51,7 +57,9 @@ export interface ChatState {
     content: string,
     imgUrl?: string,
   ) => Promise<void>;
+  // add message
   addMessage: (message: Message) => Promise<void>;
+  // update convo
   updateConversation: (conversation: unknown) => void;
   markAsSeen: () => Promise<void>;
   addConvo: (convo: Conversation) => void;
@@ -80,4 +88,8 @@ export interface FriendState {
   acceptRequest: (requestId: string) => Promise<void>;
   declineRequest: (requestId: string) => Promise<void>;
   getFriends: () => Promise<void>;
+}
+
+export interface UserState {
+  updateAvatarUrl: (formdata: FormData) => Promise<void>;
 }

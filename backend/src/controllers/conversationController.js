@@ -185,7 +185,7 @@ export const markAsSeen = async (req, res) => {
     const { conversationId } = req.params;
     const userId = req.user._id.toString();
 
-    const conversation = await Conversation.findById(conversationId);
+    const conversation = await Conversation.findById(conversationId).lean();
 
     if (!conversation) {
       return res.status(404).json({
@@ -195,6 +195,8 @@ export const markAsSeen = async (req, res) => {
     }
 
     const last = conversation.lastMessage;
+
+    // console.log(last);
 
     if (!last) {
       return res.status(200).json({ message: "There's not any message..." });
@@ -213,7 +215,7 @@ export const markAsSeen = async (req, res) => {
         $set: { [`unreadCounts.${userId}`]: 0 },
       },
       {
-        new: true,
+        returnDocument: "after",
       },
     );
 
